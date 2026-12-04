@@ -11,7 +11,7 @@ permalink: /privacy-policy-it/
 **Partita IVA:** BE 0699.769.480
 **Legale rappresentante:** Federico Scanu
 **Contatto:** [scanufe@fescacomit.com](mailto:scanufe@fescacomit.com)
-**Ultimo aggiornamento:** 08/05/2026
+**Ultimo aggiornamento:** 04/12/2026
 **Data di efficacia:** 08/05/2026
 
 # Informativa sulla Privacy
@@ -20,7 +20,7 @@ permalink: /privacy-policy-it/
 
 ## In breve
 
-VO2max Lab e' un'app Android local-first. Non gestiamo alcun server. Non raccogliamo, non trasmettiamo, non condividiamo, non vendiamo i tuoi dati personali. Tutto quello che registri (frequenza cardiaca, tracce GPS, velocita' del tapis roulant, storico degli allenamenti, dati del profilo) resta sul tuo dispositivo. L'unico traffico di rete generato dall'app sono le richieste a OpenFreeMap per scaricare le tile della mappa che vedi durante gli allenamenti outdoor. Disinstallando l'app cancelli ogni dato che ti riguarda, perche' non ne abbiamo mai conservato uno.
+VO2max Lab e' un'app Android local-first. Non gestiamo alcun server. Non riceviamo mai i tuoi dati personali e non li vendiamo. Tutto quello che registri (frequenza cardiaca, tracce GPS, velocita' del tapis roulant, storico degli allenamenti, dati del profilo) resta sul tuo dispositivo. Il backup Android e il trasferimento fra dispositivi sono disattivati per l'app, quindi nessuna copia finisce su Google Drive o su un nuovo telefono. L'unico dato che esce dal telefono sono le richieste a OpenFreeMap per le tile della mappa che vedi durante gli allenamenti outdoor: contengono il tuo indirizzo IP e la zona mostrata sulla mappa, ed e' per questo che la sezione Sicurezza dei dati del Play Store indica la posizione come raccolta e condivisa (sezione 4). Disinstallando l'app cancelli ogni dato che ti riguarda, perche' non ne abbiamo mai conservato uno.
 
 Se leggi una sola sezione, leggi questa.
 
@@ -56,18 +56,28 @@ Per il trattamento dei dati su tali servizi consulta le rispettive informative.
 
 VO2max Lab tratta le seguenti categorie di dati **esclusivamente sul tuo dispositivo**.
 
+Trattiamo come dati sulla salute la frequenza cardiaca, il V̇O2max (misurato o stimato), gli allenamenti e le risposte sulla salute del profilo: circonferenza vita, frequenza cardiaca a riposo e le tre risposte sull'attivita' fisica. Li gestiamo tutti allo stesso modo: restano sul tuo dispositivo.
+
 ### 3.1 Dati di profilo
 
-Inserisci peso, altezza, eta', sesso biologico, frequenza cardiaca a riposo (opzionale), frequenza cardiaca massima (opzionale), nome del profilo. L'app supporta piu' profili sullo stesso dispositivo per famiglie o coach.
+Inserisci nome del profilo, eta' e sesso biologico. In modo facoltativo inserisci anche circonferenza vita, frequenza cardiaca a riposo e tre risposte sulla tua attivita' fisica: quanto spesso ti alleni, con che intensita' e quanto dura ogni sessione. La frequenza cardiaca massima non si inserisce mai: l'app la calcola dall'eta' (formula di Tanaka). L'app supporta piu' profili sullo stesso dispositivo per famiglie o coach.
+
+Peso e altezza non vengono piu' chiesti. Se una versione precedente dell'app li ha salvati, l'aggiornamento a questa versione li cancella da ogni profilo.
 
 - **Memorizzazione:** database Room locale (SQLite) nello storage privato dell'app. Le altre app non possono leggerlo senza root.
-- **Uso:** stima del V̇O2max (formula di Cooper, stimatore non-exercise Aspenes 2011), calcolo della frequenza cardiaca massima (Tanaka), confronti per fasce d'eta'.
+- **Uso:** calcolo del V̇O2max (formula di Cooper dalla distanza del test; prima del primo test, stima non-exercise Nes 2011 da eta', circonferenza vita, frequenza cardiaca a riposo e risposte sull'attivita'), frequenza cardiaca massima (Tanaka) per le zone di allenamento, fitness age (confronto del tuo V̇O2max con i valori di riferimento HUNT3 del tuo sesso).
+- **Dati sulla salute:** circonferenza vita, frequenza cardiaca a riposo e risposte sull'attivita' sono dati sulla salute, come la frequenza cardiaca e il V̇O2max (sezioni 3.2 e 3.3). Non vengono mai scritti in Health Connect.
 - **Trasmissione fuori dal dispositivo:** nessuna.
 - **Conservazione:** finche' non elimini il profilo dall'app o disinstalli l'app.
 
 ### 3.2 Frequenza cardiaca
 
-I campioni di frequenza cardiaca provengono da Health Connect (permesso `android.permission.health.READ_HEART_RATE`) oppure, su Android 13 e precedenti, dalla deprecata API Body Sensors (`android.permission.BODY_SENSORS`) quando nessuna sorgente Health Connect e' disponibile.
+Durante l'allenamento la frequenza cardiaca in tempo reale arriva da una di due sorgenti:
+
+- **Health Connect** (permesso `android.permission.health.READ_HEART_RATE`), per esempio da un orologio. Si usa solo per il profilo con "Questo profilo sono io: usa Health Connect" acceso (sezione 3.3), perche' Health Connect custodisce i dati del proprietario del telefono.
+- **Un cardiofrequenzimetro Bluetooth**, per esempio una fascia toracica, abbinato nell'app. Funziona per ogni profilo. Cosa conserva l'app del dispositivo e' descritto nella sezione 3.6.
+
+L'app non legge i sensori corporei del telefono e non dichiara il permesso `BODY_SENSORS`.
 
 - **Memorizzazione:** database Room locale, associata a ciascun allenamento Cooper o 4x4 completato.
 - **Uso:** visualizzazione FC in tempo reale durante l'allenamento, calcolo media e picco nel riepilogo, analisi delle zone di allenamento.
@@ -76,8 +86,9 @@ I campioni di frequenza cardiaca provengono da Health Connect (permesso `android
 
 ### 3.3 Letture V̇O2max (lettura e scrittura)
 
-Dichiariamo due permessi Health Connect per il V̇O2max: `READ_VO2_MAX` per mostrare i risultati storici e `WRITE_VO2_MAX` per riscrivere il risultato di ciascun test Cooper o 4x4 in Health Connect, **sul tuo dispositivo**, in modo che altre app per la salute che usi possano vederlo.
+Dichiariamo due permessi Health Connect per il V̇O2max: `READ_VO2_MAX` per mostrare i risultati storici e `WRITE_VO2_MAX` per scrivere il risultato di un test Cooper di corsa in Health Connect, **sul tuo dispositivo**, in modo che altre app per la salute che usi possano vederlo; viene scritto solo un risultato fra 10 e 100 ml/kg/min. Un Cooper registrato con un'altra attivita' (bici, nuoto, voga) e' sperimentale: resta nello storico dell'app, senza aggiornare la baseline del profilo ne' la fitness age e senza essere scritto in Health Connect. Un Cooper di corsa con un V̇O2max fuori da 10-100 ml/kg/min, per esempio perche' il GPS ha misurato una distanza sbagliata, viene trattato allo stesso modo: resta nello storico con una nota, senza fitness age, senza aggiornare la baseline e senza essere scritto in Health Connect. Le stime non vengono mai scritte in Health Connect: ne' il V̇O2max stimato dal profilo prima di qualsiasi test, ne' quello ricavato da una corsa passata.
 
+- **Una persona per telefono:** Health Connect custodisce i dati di una sola persona, il proprietario del telefono. Nella schermata Profilo, l'interruttore "Questo profilo sono io: usa Health Connect" indica qual e' quel profilo. E' acceso di default solo per il primo profilo creato sul dispositivo, e al massimo un profilo puo' averlo acceso. Per ogni profilo con l'interruttore spento, i risultati Cooper non vengono scritti in Health Connect, l'import delle corse (sezione 3.4) non e' disponibile e le letture V̇O2max di Health Connect non vengono usate; durante i suoi allenamenti non si usa nemmeno la frequenza cardiaca in tempo reale di Health Connect, mentre un cardiofrequenzimetro Bluetooth funziona comunque (sezione 3.2).
 - **Memorizzazione:** Health Connect (gestita dall'app Health Connect di Google, in locale) e database Room nostro per il riepilogo dell'allenamento.
 - **Trasmissione fuori dal dispositivo:** nessuna. Health Connect e' una piattaforma di scambio dati on-device; i dati non lasciano il telefono salvo che **tu** autorizzi un'app terza dentro Health Connect a sincronizzarli.
 
@@ -85,7 +96,7 @@ Dichiariamo due permessi Health Connect per il V̇O2max: `READ_VO2_MAX` per most
 
 I permessi `READ_EXERCISE` e `READ_DISTANCE` consentono all'app di mostrare allenamenti esterni (per esempio una corsa outdoor registrata da un'altra app fitness) quando scegli di associarli a un ricalcolo dell'eta' di fitness. Non scriviamo mai sessioni di esercizio.
 
-- **Uso:** sola lettura nello schermo dello storico.
+- **Uso:** la schermata di import elenca le tue corse degli ultimi 30 giorni da Health Connect. Quando ne scegli una, l'app la converte in un V̇O2max e lo salva come baseline del profilo, solo nell'app: non viene scritto in Health Connect. L'import e' disponibile solo per il profilo con "Questo profilo sono io: usa Health Connect" acceso (sezione 3.3).
 - **Trasmissione fuori dal dispositivo:** nessuna.
 
 ### 3.5 Posizione GPS
@@ -98,17 +109,19 @@ Il GPS viene usato **solo** durante due attivita' specifiche:
 Permessi coinvolti: `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`.
 
 - **Accesso in background:** **nessuno.** Il campionamento si interrompe quando l'allenamento termina, premi Stop o il foreground service viene chiuso.
-- **Geofencing o riconoscimento attivita':** **nessuno.**
+- **Geofencing:** **nessuno.**
+- **Riconoscimento attivita':** **nessuno.** L'app ha `ACTIVITY_RECOGNITION` solo perche' Android lo richiede per tenere attivo il timer dell'allenamento a schermo spento (sezione 6); non legge dati di attivita'.
 - **Memorizzazione:** il percorso e' salvato come elenco di punti `(latitudine, longitudine, accuratezza)` con timestamp nel database Room locale, allegato al singolo allenamento.
-- **Trasmissione fuori dal dispositivo:** nessuna. Non eseguiamo reverse-geocoding, non interroghiamo POI, non comunichiamo a nessun server dove ti trovi.
+- **Trasmissione fuori dal dispositivo:** il percorso registrato non lascia mai il dispositivo. Non eseguiamo reverse-geocoding e non interroghiamo POI; l'unica eccezione sono le tile della mappa, qui sotto.
 - **Tile della mappa:** il rendering del percorso richiede di scaricare le tile da OpenFreeMap (vedi sezione 4). L'URL della tile contiene le coordinate della tile, non le tue coordinate GPS esatte, ma rivela comunque alla CDN di OpenFreeMap l'area approssimativa che stai consultando.
 
-### 3.6 Bluetooth (tapis roulant BT FTMS)
+### 3.6 Bluetooth (tapis roulant BT FTMS, cardiofrequenzimetro)
 
 Permessi `BLUETOOTH_SCAN` (con flag `neverForLocation`), `BLUETOOTH_CONNECT` e, su Android 11 e precedenti, i legacy `BLUETOOTH` e `BLUETOOTH_ADMIN`.
 
 - **Uso:** scoprire e connettersi a un tapis roulant compatibile Fitness Machine Service (FTMS, service UUID standard `0x1826`). Durante l'allenamento leggiamo la distanza totale e la velocita' istantanea riportate dal tapis e, soltanto per il test 4x4 (`Fase M WS-M1`), inviamo comandi di scrittura della velocita' target affinche' il tapis si regoli automaticamente fra intervalli e recuperi.
-- **Memorizzazione:** il log di velocita' del tapis e' salvato in locale in Room come parte del record di allenamento. **Non** salviamo, non logghiamo e non trasmettiamo l'indirizzo MAC o l'identificativo del dispositivo fuori dal telefono.
+- **Cardiofrequenzimetro:** gli stessi permessi servono a scoprire e connettere un cardiofrequenzimetro Bluetooth (servizio standard Heart Rate, UUID `0x180D`). L'app riceve solo le misure di frequenza cardiaca. Per riconnettersi in fretta ricorda sul dispositivo l'ultimo cardiofrequenzimetro abbinato (indirizzo Bluetooth, nome e ora dell'ultimo uso); questi dati non lasciano mai il telefono.
+- **Memorizzazione:** le letture del tapis restano nel database Room locale solo come parte dell'allenamento, per esempio la distanza del test Cooper; l'app non conserva un log della velocita' del tapis. Per riconnettersi in fretta ricorda sul dispositivo l'ultimo tapis abbinato (indirizzo Bluetooth, nome e ora dell'ultimo uso), come fa per il cardiofrequenzimetro. Indirizzo e nome dei due dispositivi non lasciano mai il telefono e l'app non li scrive nei suoi log.
 - **Trasmissione fuori dal dispositivo:** nessuna.
 - **Flag `neverForLocation`:** dichiarato affinche' Android non deduca la posizione dagli scan BLE. Non usiamo davvero il BLE per la localizzazione.
 
@@ -133,11 +146,11 @@ Il permesso `ACCESS_NETWORK_STATE` viene letto dalla libreria di rendering MapLi
 
 VO2max Lab effettua richieste HTTPS in uscita **solo** verso:
 
-- **`tiles.openfreemap.org`**: tile vettoriali e descrittore di stile (`style.json`) usati dalla MapLibre map view durante Cooper outdoor e 4x4 outdoor. Le richieste partono solo quando la mappa e' a schermo durante un allenamento tracciato.
+- **`tiles.openfreemap.org`**: tile vettoriali, descrittore di stile (`style.json`) e i glifi e le icone delle etichette a cui lo stile rimanda, usati dalla MapLibre map view durante Cooper outdoor e 4x4 outdoor. Le richieste partono solo quando la mappa e' a schermo durante un allenamento tracciato.
 
 E' l'intera lista. Non c'e' alcun endpoint di analytics, alcun endpoint di crash reporting, alcun endpoint pubblicitario, alcun endpoint di remote configuration, alcun endpoint di autenticazione.
 
-OpenFreeMap e' gestita da un soggetto terzo. Le informazioni che riceve in una richiesta tile sono: il tuo indirizzo IP, le coordinate della tile (z, x, y) e lo User-Agent. Non controlliamo OpenFreeMap. La loro privacy policy e' documentata su [`https://openfreemap.org`](https://openfreemap.org).
+OpenFreeMap e' gestita da un soggetto terzo. Le informazioni che riceve in una richiesta tile sono: il tuo indirizzo IP, le coordinate della tile (z, x, y) e lo User-Agent. Le coordinate della tile rivelano l'area mostrata sulla mappa; durante un allenamento outdoor la mappa ti segue, quindi rivelano piu' o meno dove sei: le tile piu' dettagliate coprono circa 1,5 km di lato alle latitudini europee. Non controlliamo OpenFreeMap. La loro privacy policy e' documentata su [`https://openfreemap.org`](https://openfreemap.org).
 
 Se non usi mai la mappa outdoor (cioe' esegui Cooper o 4x4 solo in modalita' indoor o con tapis roulant), l'app effettua **zero** richieste di rete dopo l'installazione.
 
@@ -157,6 +170,8 @@ Se non usi mai la mappa outdoor (cioe' esegui Cooper o 4x4 solo in modalita' ind
 
 Gli unici SDK terzi presenti nell'app sono librerie che operano interamente sul dispositivo (Room, Hilt, MapLibre, Nordic BLE, Health Connect Jetpack, Google Play Services Location). Tra queste, solo Google Play Services Location e MapLibre hanno capacita' di rete e le configuriamo come descritto sopra (location: locale; MapLibre: solo tile OpenFreeMap).
 
+L'app contiene anche due font, Inter e Space Grotesk, con licenza SIL Open Font License 1.1, insieme alle loro licenze. Fanno parte del pacchetto dell'app, quindi l'app non scarica mai font da Google; le etichette della mappa usano i glifi che OpenFreeMap fornisce con le tile (sezione 4).
+
 ---
 
 ## 6. Riepilogo permessi
@@ -165,22 +180,25 @@ Ogni permesso dichiarato nel manifest Android, in linguaggio chiaro:
 
 | Permesso | Perche' lo chiediamo | Opzionale? |
 |---|---|---|
-| `health.READ_HEART_RATE` | Leggere la FC durante l'allenamento | Si' (concesso via Health Connect) |
-| `health.READ_VO2_MAX` | Mostrare il V̇O2max storico da Health Connect | Si' |
-| `health.WRITE_VO2_MAX` | Salvare il risultato Cooper / 4x4 in Health Connect, sul dispositivo | Si' |
-| `health.READ_EXERCISE` | Mostrare allenamenti esterni nello storico | Si' |
-| `health.READ_DISTANCE` | Mostrare i record di distanza esterni nello storico | Si' |
-| `BODY_SENSORS` | Lettura FC di fallback su Android 13 e precedenti | Si' |
+| `health.READ_HEART_RATE` | Leggere la FC durante l'allenamento, solo per il profilo segnato come te | Si' (concesso via Health Connect) |
+| `health.READ_VO2_MAX` | Mostrare il V̇O2max storico da Health Connect, solo per il profilo segnato come te | Si' |
+| `health.WRITE_VO2_MAX` | Salvare il risultato di un test Cooper di corsa in Health Connect, sul dispositivo, solo se e' fra 10 e 100 ml/kg/min e solo per il profilo segnato come te; le stime non vengono mai scritte | Si' |
+| `health.READ_EXERCISE` | Elencare le tue corse recenti per l'import, solo per il profilo segnato come te | Si' |
+| `health.READ_DISTANCE` | Leggere la distanza di quelle corse per convertirle in V̇O2max | Si' |
 | `ACCESS_FINE_LOCATION` | Distanza GPS durante Cooper outdoor / 4x4 outdoor | Si' (solo se usi outdoor) |
 | `ACCESS_COARSE_LOCATION` | Fallback GPS coarse durante outdoor | Si' |
-| `BLUETOOTH_SCAN` (`neverForLocation`) | Scoprire tapis roulant FTMS | Si' (solo per modalita' tapis) |
-| `BLUETOOTH_CONNECT` | Connessione al tapis FTMS | Si' |
+| `BLUETOOTH_SCAN` (`neverForLocation`) | Scoprire tapis roulant FTMS e cardiofrequenzimetri Bluetooth | Si' (solo per modalita' tapis o cardiofrequenzimetro) |
+| `BLUETOOTH_CONNECT` | Connessione al tapis FTMS o al cardiofrequenzimetro | Si' |
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` (`maxSdkVersion=30`) | Idem su Android 11 e precedenti | Si' |
 | `INTERNET` | Scaricare tile OpenFreeMap quando la mappa outdoor e' a schermo | Si' (no mappa = no traffico) |
 | `ACCESS_NETWORK_STATE` | Comportamento cache tile MapLibre | Si' |
+| `ACCESS_WIFI_STATE` | Dichiarato dalla libreria della mappa MapLibre, non dall'app: l'app non legge mai informazioni sul Wi-Fi. Concesso all'installazione, senza dialogo | No (Android lo concede con l'app) |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_HEALTH`, `FOREGROUND_SERVICE_LOCATION`, `FOREGROUND_SERVICE_CONNECTED_DEVICE` | Mantenere vivo il timer mentre lo schermo e' spento | No (requisito Android) |
+| `ACTIVITY_RECOGNITION` (Attività fisica) | Chiesto prima di un 4x4 o di un Cooper manuale, da Android 14 in poi: Android lo richiede per tenere attivo il timer come servizio di tipo salute a schermo spento. L'app non legge dati di attivita' con questo permesso | Si' (senza, quegli allenamenti non partono; il Cooper GPS e quello su tapis non lo usano) |
 | `POST_NOTIFICATIONS` | Mostrare la notifica del foreground service (Android 13+) | Si' (concessione di sistema) |
 | `VIBRATE` | Feedback aptico ai cambi di fase | No (concesso all'install, nessuna implicazione dati) |
+
+La libreria androidx.core aggiunge anche `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, un permesso interno dell'app (livello di protezione `signature`): solo le app firmate con la stessa chiave possono averlo, non da' accesso a nessun dato e Android lo concede senza chiedere. La build dell'app legge questa tabella e ci confronta il manifest finale, librerie comprese: se un permesso e' in piu' o manca, la build si ferma. Cosi' `BODY_SENSORS` e `HIGH_SAMPLING_RATE_SENSORS` non possono arrivare inosservati nell'app pubblicata.
 
 Puoi revocare ogni permesso runtime in qualsiasi momento da Impostazioni Android, App, VO2max Lab, Permessi oppure, per Health Connect, dall'app Health Connect. La funzionalita' corrispondente degrada in modo controllato (per esempio, revocando il GPS si disabilita la modalita' outdoor ma l'app continua a funzionare).
 
@@ -198,8 +216,8 @@ Poiche' tutti i dati sono locali:
 
 - **Cancellazione singola:** elimina un allenamento dalla schermata storico nell'app.
 - **Cancellazione per profilo:** elimina un profilo dalla schermata profili; cancella in cascata i suoi allenamenti.
-- **Disinstallazione completa:** disinstalla l'app da Impostazioni Android, App, VO2max Lab, Disinstalla. Cosi' azzeri il database Room e tutte le preferenze DataStore.
-- **Dati in Health Connect:** quanto eventualmente scritto in Health Connect (letture V̇O2max) resta in Health Connect dopo la disinstallazione, perche' Health Connect e' un'app separata. Gestiscili dall'app Health Connect.
+- **Disinstallazione completa:** disinstalla l'app da Impostazioni Android, App, VO2max Lab, Disinstalla. Cosi' azzeri il database Room e tutte le preferenze DataStore. Il backup Android e il trasferimento fra dispositivi sono disattivati per l'app, quindi non ne resta una copia in un backup Google Drive o su un altro telefono.
+- **Dati in Health Connect:** quanto eventualmente scritto in Health Connect (il V̇O2max dei test Cooper di corsa del profilo segnato come te) resta in Health Connect dopo la disinstallazione, perche' Health Connect e' un'app separata. Gestiscili dall'app Health Connect.
 
 Non abbiamo server, ne' backup, ne' log, ne' ticket di supporto contenenti i tuoi dati. Non c'e' nulla a cui inoltrare una richiesta di cancellazione.
 
