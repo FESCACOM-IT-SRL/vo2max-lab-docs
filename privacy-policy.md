@@ -39,7 +39,7 @@ The Google Play package name is `com.fescacomit.vo2maxlab`. If you see another a
 This policy applies to:
 
 - The Android app **VO2max Lab** distributed via Google Play and any direct APK channel we control;
-- The static GitHub Pages website at `https://fscanu.github.io/vo2max-lab/` that hosts this policy.
+- The static GitHub Pages website at `https://fescacom-it-srl.github.io/vo2max-lab-docs/` that hosts this policy.
 
 It does **not** cover:
 
@@ -250,7 +250,7 @@ We may update this Privacy Policy when the app gains a feature that materially c
 
 - The `Last updated` date at the top changes.
 - For non-trivial changes, we display an in-app notice on the next launch and ask you to acknowledge it before continuing.
-- Older versions of this policy remain available in the GitHub repository's commit history at `https://github.com/fscanu/vo2max-lab`.
+- Older versions of this policy remain available in the GitHub repository's commit history at `https://github.com/FESCACOM-IT-SRL/vo2max-lab-docs`.
 
 If a future change degrades your privacy compared with the version you originally accepted, we will require explicit re-consent.
 

@@ -1,14 +1,14 @@
 # VO2max Lab — Documentation
 
-Public documentation site for [VO2max Lab](https://github.com/fscanu/vo2max-lab) Android app: privacy policy and landing page.
+Public documentation site for [VO2max Lab](https://github.com/FESCACOM-IT-SRL/vo2max-lab) Android app: privacy policy and landing page.
 
-Source repo (private): `fscanu/vo2max-lab` (not public for IP protection).
+Source repo (private): `FESCACOM-IT-SRL/vo2max-lab` (not public for IP protection).
 
 ## Live site
 
-- Landing: https://fscanu.github.io/vo2max-lab-docs/
-- Privacy Policy (EN): https://fscanu.github.io/vo2max-lab-docs/privacy-policy/
-- Privacy Policy (IT): https://fscanu.github.io/vo2max-lab-docs/privacy-policy-it/
+- Landing: https://fescacom-it-srl.github.io/vo2max-lab-docs/
+- Privacy Policy (EN): https://fescacom-it-srl.github.io/vo2max-lab-docs/privacy-policy/
+- Privacy Policy (IT): https://fescacom-it-srl.github.io/vo2max-lab-docs/privacy-policy-it/
 
 ## Stack
 
