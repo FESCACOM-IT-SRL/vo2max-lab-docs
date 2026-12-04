@@ -41,7 +41,7 @@ Il nome del pacchetto sul Google Play Store e' `com.fescacomit.vo2maxlab`. Se ve
 La presente informativa si applica:
 
 - All'app Android **VO2max Lab** distribuita tramite Google Play e tramite eventuali canali APK diretti che controlliamo;
-- Al sito statico GitHub Pages all'indirizzo `https://fscanu.github.io/vo2max-lab/` che ospita questa informativa.
+- Al sito statico GitHub Pages all'indirizzo `https://fescacom-it-srl.github.io/vo2max-lab-docs/` che ospita questa informativa.
 
 **Non** copre:
 
@@ -252,7 +252,7 @@ Aggiorniamo questa Privacy Policy quando l'app introduce una funzionalita' che c
 
 - La data `Ultimo aggiornamento` in alto cambia.
 - Per modifiche non banali mostriamo un avviso in-app al primo lancio successivo e chiediamo di prenderne atto prima di proseguire.
-- Le versioni precedenti restano disponibili nello storico commit del repository GitHub all'indirizzo `https://github.com/fscanu/vo2max-lab`.
+- Le versioni precedenti restano disponibili nello storico commit del repository GitHub all'indirizzo `https://github.com/FESCACOM-IT-SRL/vo2max-lab-docs`.
 
 Se una modifica futura peggiorasse la tua privacy rispetto alla versione che hai accettato in origine, richiederemo un consenso esplicito.
 

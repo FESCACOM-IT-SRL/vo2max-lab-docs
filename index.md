@@ -15,7 +15,7 @@ Android app to estimate V̇O2max via the Cooper 12-minute test and the Norwegian
 
 ## Project
 
-- [GitHub repository](https://github.com/fscanu/vo2max-lab)
+- [GitHub repository](https://github.com/FESCACOM-IT-SRL/vo2max-lab-docs)
 - Package: `com.fescacomit.vo2maxlab`
 - Developer: FESCACOM IT (Federico Scanu)
 - Contact: [scanufe@fescacomit.com](mailto:scanufe@fescacomit.com)
