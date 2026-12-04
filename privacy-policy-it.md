@@ -20,7 +20,7 @@ permalink: /privacy-policy-it/
 
 ## In breve
 
-VO2max Lab e' un'app Android local-first. Non gestiamo alcun server. Non raccogliamo, non trasmettiamo, non condividiamo, non vendiamo i tuoi dati personali. Tutto quello che registri (frequenza cardiaca, tracce GPS, velocita' del tapis roulant, storico degli allenamenti, dati del profilo) resta sul tuo dispositivo. Il backup Android e il trasferimento fra dispositivi sono disattivati per l'app, quindi nessuna copia finisce su Google Drive o su un nuovo telefono. L'unico traffico di rete generato dall'app sono le richieste a OpenFreeMap per scaricare le tile della mappa che vedi durante gli allenamenti outdoor. Disinstallando l'app cancelli ogni dato che ti riguarda, perche' non ne abbiamo mai conservato uno.
+VO2max Lab e' un'app Android local-first. Non gestiamo alcun server. Non riceviamo mai i tuoi dati personali e non li vendiamo. Tutto quello che registri (frequenza cardiaca, tracce GPS, velocita' del tapis roulant, storico degli allenamenti, dati del profilo) resta sul tuo dispositivo. Il backup Android e il trasferimento fra dispositivi sono disattivati per l'app, quindi nessuna copia finisce su Google Drive o su un nuovo telefono. L'unico dato che esce dal telefono sono le richieste a OpenFreeMap per le tile della mappa che vedi durante gli allenamenti outdoor: contengono il tuo indirizzo IP e la zona mostrata sulla mappa, ed e' per questo che la sezione Sicurezza dei dati del Play Store indica la posizione come raccolta e condivisa (sezione 4). Disinstallando l'app cancelli ogni dato che ti riguarda, perche' non ne abbiamo mai conservato uno.
 
 Se leggi una sola sezione, leggi questa.
 
@@ -77,7 +77,7 @@ Durante l'allenamento la frequenza cardiaca in tempo reale arriva da una di due 
 - **Health Connect** (permesso `android.permission.health.READ_HEART_RATE`), per esempio da un orologio. Si usa solo per il profilo con "Questo profilo sono io: usa Health Connect" acceso (sezione 3.3), perche' Health Connect custodisce i dati del proprietario del telefono.
 - **Un cardiofrequenzimetro Bluetooth**, per esempio una fascia toracica, abbinato nell'app. Funziona per ogni profilo. Cosa conserva l'app del dispositivo e' descritto nella sezione 3.6.
 
-L'app non legge i sensori corporei del telefono. Il manifest Android dichiara il permesso `BODY_SENSORS`, ma l'app non te lo chiede mai e non lo usa.
+L'app non legge i sensori corporei del telefono e non dichiara il permesso `BODY_SENSORS`.
 
 - **Memorizzazione:** database Room locale, associata a ciascun allenamento Cooper o 4x4 completato.
 - **Uso:** visualizzazione FC in tempo reale durante l'allenamento, calcolo media e picco nel riepilogo, analisi delle zone di allenamento.
@@ -109,9 +109,10 @@ Il GPS viene usato **solo** durante due attivita' specifiche:
 Permessi coinvolti: `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`.
 
 - **Accesso in background:** **nessuno.** Il campionamento si interrompe quando l'allenamento termina, premi Stop o il foreground service viene chiuso.
-- **Geofencing o riconoscimento attivita':** **nessuno.**
+- **Geofencing:** **nessuno.**
+- **Riconoscimento attivita':** **nessuno.** L'app ha `ACTIVITY_RECOGNITION` solo perche' Android lo richiede per tenere attivo il timer dell'allenamento a schermo spento (sezione 6); non legge dati di attivita'.
 - **Memorizzazione:** il percorso e' salvato come elenco di punti `(latitudine, longitudine, accuratezza)` con timestamp nel database Room locale, allegato al singolo allenamento.
-- **Trasmissione fuori dal dispositivo:** nessuna. Non eseguiamo reverse-geocoding, non interroghiamo POI, non comunichiamo a nessun server dove ti trovi.
+- **Trasmissione fuori dal dispositivo:** il percorso registrato non lascia mai il dispositivo. Non eseguiamo reverse-geocoding e non interroghiamo POI; l'unica eccezione sono le tile della mappa, qui sotto.
 - **Tile della mappa:** il rendering del percorso richiede di scaricare le tile da OpenFreeMap (vedi sezione 4). L'URL della tile contiene le coordinate della tile, non le tue coordinate GPS esatte, ma rivela comunque alla CDN di OpenFreeMap l'area approssimativa che stai consultando.
 
 ### 3.6 Bluetooth (tapis roulant BT FTMS, cardiofrequenzimetro)
@@ -184,7 +185,6 @@ Ogni permesso dichiarato nel manifest Android, in linguaggio chiaro:
 | `health.WRITE_VO2_MAX` | Salvare il risultato di un test Cooper di corsa in Health Connect, sul dispositivo, solo se e' fra 10 e 100 ml/kg/min e solo per il profilo segnato come te; le stime non vengono mai scritte | Si' |
 | `health.READ_EXERCISE` | Elencare le tue corse recenti per l'import, solo per il profilo segnato come te | Si' |
 | `health.READ_DISTANCE` | Leggere la distanza di quelle corse per convertirle in V̇O2max | Si' |
-| `BODY_SENSORS` | Dichiarato nel manifest ma mai richiesto: l'app non legge i sensori corporei del telefono | Mai richiesto |
 | `ACCESS_FINE_LOCATION` | Distanza GPS durante Cooper outdoor / 4x4 outdoor | Si' (solo se usi outdoor) |
 | `ACCESS_COARSE_LOCATION` | Fallback GPS coarse durante outdoor | Si' |
 | `BLUETOOTH_SCAN` (`neverForLocation`) | Scoprire tapis roulant FTMS e cardiofrequenzimetri Bluetooth | Si' (solo per modalita' tapis o cardiofrequenzimetro) |
@@ -192,9 +192,13 @@ Ogni permesso dichiarato nel manifest Android, in linguaggio chiaro:
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` (`maxSdkVersion=30`) | Idem su Android 11 e precedenti | Si' |
 | `INTERNET` | Scaricare tile OpenFreeMap quando la mappa outdoor e' a schermo | Si' (no mappa = no traffico) |
 | `ACCESS_NETWORK_STATE` | Comportamento cache tile MapLibre | Si' |
+| `ACCESS_WIFI_STATE` | Dichiarato dalla libreria della mappa MapLibre, non dall'app: l'app non legge mai informazioni sul Wi-Fi. Concesso all'installazione, senza dialogo | No (Android lo concede con l'app) |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_HEALTH`, `FOREGROUND_SERVICE_LOCATION`, `FOREGROUND_SERVICE_CONNECTED_DEVICE` | Mantenere vivo il timer mentre lo schermo e' spento | No (requisito Android) |
+| `ACTIVITY_RECOGNITION` (Attività fisica) | Chiesto prima di un 4x4 o di un Cooper manuale, da Android 14 in poi: Android lo richiede per tenere attivo il timer come servizio di tipo salute a schermo spento. L'app non legge dati di attivita' con questo permesso | Si' (senza, quegli allenamenti non partono; il Cooper GPS e quello su tapis non lo usano) |
 | `POST_NOTIFICATIONS` | Mostrare la notifica del foreground service (Android 13+) | Si' (concessione di sistema) |
 | `VIBRATE` | Feedback aptico ai cambi di fase | No (concesso all'install, nessuna implicazione dati) |
+
+La libreria androidx.core aggiunge anche `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, un permesso interno dell'app (livello di protezione `signature`): solo le app firmate con la stessa chiave possono averlo, non da' accesso a nessun dato e Android lo concede senza chiedere. `BODY_SENSORS` e `HIGH_SAMPLING_RATE_SENSORS` sono tolti dall'app anche se li dichiarasse una libreria.
 
 Puoi revocare ogni permesso runtime in qualsiasi momento da Impostazioni Android, App, VO2max Lab, Permessi oppure, per Health Connect, dall'app Health Connect. La funzionalita' corrispondente degrada in modo controllato (per esempio, revocando il GPS si disabilita la modalita' outdoor ma l'app continua a funzionare).
 
