@@ -198,7 +198,7 @@ Ogni permesso dichiarato nel manifest Android, in linguaggio chiaro:
 | `POST_NOTIFICATIONS` | Mostrare la notifica del foreground service (Android 13+) | Si' (concessione di sistema) |
 | `VIBRATE` | Feedback aptico ai cambi di fase | No (concesso all'install, nessuna implicazione dati) |
 
-La libreria androidx.core aggiunge anche `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, un permesso interno dell'app (livello di protezione `signature`): solo le app firmate con la stessa chiave possono averlo, non da' accesso a nessun dato e Android lo concede senza chiedere. `BODY_SENSORS` e `HIGH_SAMPLING_RATE_SENSORS` sono tolti dall'app anche se li dichiarasse una libreria.
+La libreria androidx.core aggiunge anche `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, un permesso interno dell'app (livello di protezione `signature`): solo le app firmate con la stessa chiave possono averlo, non da' accesso a nessun dato e Android lo concede senza chiedere. La build dell'app legge questa tabella e ci confronta il manifest finale, librerie comprese: se un permesso e' in piu' o manca, la build si ferma. Cosi' `BODY_SENSORS` e `HIGH_SAMPLING_RATE_SENSORS` non possono arrivare inosservati nell'app pubblicata.
 
 Puoi revocare ogni permesso runtime in qualsiasi momento da Impostazioni Android, App, VO2max Lab, Permessi oppure, per Health Connect, dall'app Health Connect. La funzionalita' corrispondente degrada in modo controllato (per esempio, revocando il GPS si disabilita la modalita' outdoor ma l'app continua a funzionare).
 

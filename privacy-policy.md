@@ -196,7 +196,7 @@ Every permission declared in the Android manifest, in plain language:
 | `POST_NOTIFICATIONS` | Show the foreground-service notification (Android 13+) | Yes (system grant) |
 | `VIBRATE` | Haptic feedback on phase transitions | No (granted at install, no data implication) |
 
-The androidx.core library also adds `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, the app's own internal permission (protection level `signature`): only apps signed with the same key can hold it, it gives access to no data, and Android grants it without asking. `BODY_SENSORS` and `HIGH_SAMPLING_RATE_SENSORS` are removed from the app even if a library declares them.
+The androidx.core library also adds `com.fescacomit.vo2maxlab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, the app's own internal permission (protection level `signature`): only apps signed with the same key can hold it, it gives access to no data, and Android grants it without asking. The app's build reads this table and checks the final manifest, libraries included, against it: if a permission is added or missing, the build stops. So `BODY_SENSORS` and `HIGH_SAMPLING_RATE_SENSORS` cannot reach the published app unnoticed.
 
 You can revoke any runtime permission at any time from Android Settings → Apps → VO2max Lab → Permissions, or, for Health Connect, inside the Health Connect app. The relevant feature will degrade gracefully (e.g. revoking GPS disables outdoor mode but the app continues to work).
 
